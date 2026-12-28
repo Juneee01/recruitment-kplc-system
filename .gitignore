@@ -1,0 +1,15 @@
+# Ignore test files
+test.php
+test_connection
+test_connection.php
+test_db.php
+test_simple
+test_simple.php
+
+# Ignore database config if it has passwords
+# backend/db_connect.php
+
+# Ignore uploads and logs
+uploads/
+*.log
+.env
