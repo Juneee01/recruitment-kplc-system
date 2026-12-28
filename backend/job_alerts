@@ -1,0 +1,35 @@
+<?php
+include 'db_connect.php';
+include 'mailer_config.php';
+
+// Get users who want job alerts
+$users = $conn->query("SELECT * FROM users WHERE job_alerts=1");
+
+// Get new jobs (last 7 days)
+$jobs = $conn->query("SELECT * FROM jobs WHERE created_at > DATE_SUB(NOW(), INTERVAL 7 DAY)");
+
+if ($jobs && $jobs->num_rows > 0) {
+    $job_list = "<ul>";
+    while ($job = $jobs->fetch_assoc()) {
+        $job_list .= "<li><strong>" . $job['title'] . "</strong> - " . $job['department'] . " (closes: " . $job['closing_date'] . ")</li>";
+    }
+    $job_list .= "</ul>";
+    
+    while ($user = $users->fetch_assoc()) {
+        $subject = "New Job Opportunities at KPLC";
+        $message = "
+            <html>
+            <body>
+                <h2>New Jobs at KPLC</h2>
+                <p>Dear " . $user['name'] . ",</p>
+                <p>Here are the latest job opportunities:</p>
+                " . $job_list . "
+                <p><a href='http://localhost/recruitment_kplc/frontend/index.html'>View all jobs</a></p>
+                <p>Best regards,<br>KPLC Recruitment Team</p>
+            </body>
+            </html>
+        ";
+        sendEmail($user['email'], $subject, $message);
+    }
+}
+?>

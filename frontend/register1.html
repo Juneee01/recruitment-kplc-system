@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - KPLC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e8edf5 0%, #d4dce8 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .register-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(26, 58, 92, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .register-container:hover {
+            transform: translateY(-3px);
+        }
+        .register-container h2 {
+            color: #1a3a5c;
+            font-weight: 700;
+        }
+        .register-container .subtitle {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .logo-icon {
+            font-size: 48px;
+            background: #2a5f8f;
+            color: white;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-control:focus {
+            border-color: #2a5f8f;
+            box-shadow: 0 0 0 3px rgba(42, 95, 143, 0.15);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #1a3a5c;
+            font-size: 14px;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #1e7e34 0%, #146c2a 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 126, 52, 0.3);
+        }
+        .alert {
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 14px;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .divider span {
+            padding: 0 15px;
+            color: #adb5bd;
+            font-size: 13px;
+        }
+        .login-link {
+            color: #2a5f8f;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .login-link:hover {
+            text-decoration: underline;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 0;
+        }
+        .password-toggle:hover {
+            color: #2a5f8f;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group .form-control {
+            padding-right: 45px;
+        }
+        .form-text {
+            font-size: 12px;
+        }
+        @media (max-width: 480px) {
+            .register-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-container">
+            <!-- Logo / Icon -->
+            <div class="text-center">
+                <div class="logo-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p class="subtitle">Join KPLC and power your career</p>
+            </div>
+
+            <!-- Message Area -->
+            <div id="message-area"></div>
+
+            <!-- Registration Form -->
+            <form action="../backend/register.php" method="POST" onsubmit="return validateForm()">
+                <div class="mb-3">
+                    <label for="name" class="form-label">
+                        <i class="bi bi-person"></i> Full Name
+                    </label>
+                    <input type="text" class="form-control" id="name" name="name" 
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        <i class="bi bi-envelope"></i> Email Address
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email" 
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">
+                        <i class="bi bi-phone"></i> Phone Number
+                    </label>
+                    <input type="tel" class="form-control" id="phone" name="phone" 
+                           placeholder="Enter your phone number (e.g., 0712345678)" 
+                           pattern="[0-9]{10,15}" title="Please enter a valid phone number (10-15 digits)">
+                    <div class="form-text text-muted">Enter a valid phone number (e.g., 0712345678)</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="Create a password" required minlength="6">
+                        <button type="button" class="password-toggle" id="togglePassword" 
+                                onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
+                            <i class="bi bi-eye" id="eyeIcon"></i>
+                        </button>
+                    </div>
+                    <div class="form-text">Password must be at least 6 characters long.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirm_password" class="form-label">
+                        <i class="bi bi-check-circle"></i> Confirm Password
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                               placeholder="Confirm your password" required>
+                        <button type="button" class="password-toggle" onclick="toggleConfirmPasswordVisibility()">
+                            <i class="bi bi-eye" id="confirmEyeIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label" for="terms" style="font-size: 14px; color: #6c757d;">
+                        I agree to the <a href="#" class="text-primary">Terms and Conditions</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-person-plus"></i> Create Account
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center">
+                <p style="color: #6c757d; font-size: 14px;">
+                    Already have an account? 
+                    <a href="login1.html" class="login-link">
+                        <i class="bi bi-box-arrow-in-right"></i> Login here
+                    </a>
+                </p>
+            </div>
+
+            <!-- Demo Note -->
+            <div class="mt-3 p-3 bg-light rounded" style="font-size: 12px; color: #6c757d;">
+                <p class="text-center mb-0">
+                    <i class="bi bi-info-circle"></i> 
+                    Demo: Register with any email and phone number to start applying for jobs.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // Handle URL Parameters (error messages)
+        // =============================================
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const messageArea = document.getElementById('message-area');
+            
+            if (error) {
+                let msg = error;
+                let icon = 'bi bi-exclamation-triangle-fill';
+                
+                if (error.includes('Email already')) {
+                    msg = 'This email is already registered. Please <a href="login1.html" class="alert-link">login</a>.';
+                } else if (error.includes('All fields')) {
+                    msg = 'Please fill in all required fields.';
+                } else if (error.includes('Invalid email')) {
+                    msg = 'Please enter a valid email address.';
+                } else if (error.includes('Password must')) {
+                    msg = 'Password must be at least 6 characters long.';
+                } else if (error.includes('Passwords do not match')) {
+                    msg = 'Passwords do not match. Please try again.';
+                } else if (error.includes('Phone')) {
+                    msg = 'Please enter a valid phone number (10-15 digits).';
+                } else if (error.includes('Database')) {
+                    msg = 'Database error. Please try again later.';
+                } else {
+                    msg = error;
+                }
+                
+                messageArea.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="${icon}"></i> ${msg}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+            }
+        };
+
+        // =============================================
+        // Toggle Password Visibility
+        // =============================================
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.className = 'bi bi-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.className = 'bi bi-eye';
+            }
+        }
+
+        function toggleConfirmPasswordVisibility() {
+            const confirmInput = document.getElementById('confirm_password');
+            const eyeIcon = document.getElementById('confirmEyeIcon');
+            
+            if (confirmInput.type === 'password') {
+                confirmInput.type = 'text';
+                eyeIcon.className = 'bi bi-eye-slash';
+            } else {
+                confirmInput.type = 'password';
+                eyeIcon.className = 'bi bi-eye';
+            }
+        }
+
+        // =============================================
+        // Form Validation
+        // =============================================
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // Check name
+            if (name.length < 2) {
+                alert('Please enter your full name.');
+                return false;
+            }
+            
+            // Check email
+            if (!email.includes('@') || !email.includes('.')) {
+                alert('Please enter a valid email address.');
+                return false;
+            }
+            
+            // Check phone
+            if (phone && !/^[0-9]{10,15}$/.test(phone)) {
+                alert('Please enter a valid phone number (10-15 digits).');
+                return false;
+            }
+            
+            // Check password
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                return false;
+            }
+            
+            // Check password match
+            if (password !== confirm) {
+                alert('Passwords do not match. Please try again.');
+                return false;
+            }
+            
+            // Check terms
+            if (!terms) {
+                alert('Please agree to the Terms and Conditions.');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // =============================================
+        // Phone number formatting (optional)
+        // =============================================
+        document.getElementById('phone').addEventListener('input', function(e) {
+            // Remove any non-digit characters
+            this.value = this.value.replace(/\D/g, '');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

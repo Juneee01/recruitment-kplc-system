@@ -1,0 +1,19 @@
+<?php
+include 'backend/db_connect.php';
+
+echo "<h2>✅ Database Connected Successfully!</h2>";
+echo "<p>Database: recruitment_kplc_db</p>";
+
+// Check users
+$result = $conn->query("SELECT COUNT(*) as total FROM users");
+$row = $result->fetch_assoc();
+echo "<p>Total Users: " . $row['total'] . "</p>";
+
+// Check jobs
+$result = $conn->query("SELECT COUNT(*) as total FROM jobs");
+$row = $result->fetch_assoc();
+echo "<p>Total Jobs: " . $row['total'] . "</p>";
+
+echo "<br><a href='frontend/register1.html'>Go to Registration</a> | ";
+echo "<a href='frontend/login1.html'>Go to Login</a>";
+?>
